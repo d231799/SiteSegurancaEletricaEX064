@@ -1,0 +1,793 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E PALETA
+   ========================================================================== */
+:root {
+    --bg-deep-purple: #0b091a;
+    --primary-purple: #818cf8;
+    --primary-purple-dark: #4f46e5;
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-red-dark: #b91c1c;
+    --accent-green: #10b981;
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: rgba(0, 0, 0, 0.4);
+    --text-color: #f8fafc;
+    --wave-speed: 2.5s;
+    --electric-core: #e0e7ff;
+    --electric-mid: rgba(250, 204, 21, 0.835);
+    --electric-glow: rgba(250, 204, 21, 0.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #13112b 0%, var(--bg-deep-purple) 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body.scroll-locked {
+    overflow: hidden;
+}
+
+.electric-svg-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   FUNDO GEOMÉTRICO COM SÍMBOLOS ELÉTRICOS
+   ========================================================================== */
+.bg-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.bg-svg {
+    position: absolute;
+    color: rgba(250, 204, 21, 0.22);
+    filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.28));
+    animation: rotateAndFloat 25s infinite linear;
+}
+
+.pos-1 { top: 12%; left: 6%; width: 90px; animation-duration: 22s; }
+.pos-2 { top: 22%; right: 8%; width: 130px; animation-duration: 35s; }
+.pos-3 { top: 38%; left: 14%; width: 110px; animation-duration: 40s; }
+.pos-4 { top: 52%; right: 15%; width: 110px; animation-duration: 28s; }
+.pos-5 { top: 68%; left: 4%; width: 120px; animation-duration: 30s; }
+.pos-6 { top: 82%; right: 7%; width: 100px; animation-duration: 45s; }
+.pos-7 { top: 95%; left: 15%; width: 115px; animation-duration: 38s; }
+.pos-8 { top: 112%; right: 12%; width: 120px; animation-duration: 24s; }
+.pos-9 { top: 128%; left: 8%; width: 95px; animation-duration: 32s; }
+
+@keyframes rotateAndFloat {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(180deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* ==========================================================================
+   ESTRUTURA DE GRIDS DE CENAS
+   ========================================================================== */
+.scroll-container {
+    position: relative;
+    z-index: 2;
+}
+
+.scene {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+}
+
+.scene-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    max-width: 1200px;
+    width: 100%;
+    align-items: stretch;
+}
+
+@media (max-width: 900px) {
+    .scene-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   ESTRUTURA DOS CARDS 3D E BORDA ELÉTRICA
+   ========================================================================== */
+.card-3d {
+    perspective: 1500px;
+    min-height: 380px;
+    display: flex;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-3d:hover .card-inner {
+    transform: rotateY(10deg) rotateX(6deg) translateZ(30px);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 28px;
+    overflow: visible;
+    transform: translateZ(20px);
+}
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 25px 50px var(--glass-shadow);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Camada 1: Filamento elétrico distorcido pelo filtro SVG */
+.glass-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 28px;
+    border: 2px solid var(--electric-mid);
+    filter: url(#electric-arc);
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.35s ease, border-color 0.35s ease;
+}
+
+/* Camada 2: Aura de plasma e brilho neon */
+.glass-card::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 30px;
+    border: 0.5px solid rgba(250, 204, 21, 0.194);
+    box-shadow:
+        0 0 18px var(--electric-glow),
+        inset 0 0 16px rgba(250, 204, 21, 0.22);
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 1;
+    animation: electricPulse 3s infinite alternate ease-in-out;
+    transition: opacity 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-3d:hover .glass-card::before,
+.flip-card:hover .glass-card::before {
+    border-color: var(--electric-core);
+    opacity: 1;
+}
+
+.card-3d:hover .glass-card::after,
+.flip-card:hover .glass-card::after {
+    opacity: 1;
+    box-shadow:
+        0 0 28px rgba(129, 140, 248, 0.85),
+        0 0 50px rgba(250, 204, 21, 0.835),
+        inset 0 0 22px rgba(250, 204, 21, 0.22);
+}
+
+/* Estado dinâmico de sobrecarga em vermelho para simulador e minigame */
+.overload-danger .glass-card::before {
+    border-color: #fca5a5 !important;
+    opacity: 1 !important;
+}
+
+.overload-danger .glass-card::after {
+    border-color: var(--accent-red) !important;
+    opacity: 1 !important;
+    box-shadow:
+        0 0 32px rgba(239, 68, 68, 0.9),
+        0 0 60px rgba(239, 68, 68, 0.5),
+        inset 0 0 24px rgba(239, 68, 68, 0.45) !important;
+}
+
+@keyframes electricPulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 0.85; }
+}
+
+.card-content {
+    transform: translateZ(40px);
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-3d:hover .card-content {
+    transform: translateZ(60px);
+}
+
+/* Utilitários */
+.w-full { width: 100%; }
+.flex-column { display: flex; flex-direction: column; }
+.justify-center { justify-content: center; }
+.center-content { display: flex; align-items: center; justify-content: center; }
+
+/* Tipografia e Badge */
+.card-badge {
+    display: inline-block;
+    background: rgba(129, 140, 248, 0.15);
+    border: 1px solid rgba(129, 140, 248, 0.7);
+    color: #c7d2fe;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(135deg, #ffffff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h3 {
+    font-size: 1.45rem;
+    color: #e2e8f0;
+}
+
+p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #cbd5e1;
+}
+
+.small-text {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    margin-bottom: 1.1rem;
+    min-height: 2.6em;
+}
+
+/* ==========================================================================
+   TÍTULO NEON COM FLICKER ELÉTRICO
+   ========================================================================== */
+.brand-logo-3d {
+    font-family: 'Tilt Neon', sans-serif;
+    font-size: clamp(2.8rem, 4.6vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    display: block;
+    text-align: center;
+    background: none;
+    -webkit-background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    color: #f8fafc;
+    text-shadow:
+        0 0 4px #ffffff,
+        0 0 12px #ffffff,
+        0 0 24px var(--primary-purple),
+        0 0 48px var(--primary-purple),
+        0 0 80px #a855f7,
+        0 0 110px #4f46e5;
+    animation: neonFlickerMain 4.5s infinite linear;
+}
+
+.neon-tube-alt {
+    display: inline-block;
+    animation: neonFlickerSub 3.2s infinite linear;
+}
+
+.neon-tube-fast {
+    display: inline-block;
+    animation: neonFlickerFast 2.4s infinite linear;
+}
+
+@keyframes neonFlickerMain {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        color: #f8fafc;
+        text-shadow:
+            0 0 4px #ffffff,
+            0 0 12px #ffffff,
+            0 0 24px var(--primary-purple),
+            0 0 48px var(--primary-purple),
+            0 0 80px #a855f7,
+            0 0 110px #4f46e5;
+    }
+    20%, 24%, 55% {
+        color: rgba(129, 140, 248, 0.25);
+        text-shadow: none;
+    }
+}
+
+@keyframes neonFlickerSub {
+    0%, 34%, 38%, 71%, 74%, 100% { opacity: 1; }
+    36%, 72.5% { opacity: 0.18; text-shadow: none; }
+}
+
+@keyframes neonFlickerFast {
+    0%, 60%, 62%, 64%, 100% { opacity: 1; }
+    61%, 63% { opacity: 0.12; text-shadow: none; }
+}
+
+.scroll-indicator {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin-top: 1.2rem;
+    text-align: center;
+}
+
+/* ==========================================================================
+   SIMULADOR DE SOBRECARGA NA TOMADA (CENA 3)
+   ========================================================================== */
+.sim-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.6rem;
+}
+
+.sim-status-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--accent-green);
+    color: var(--accent-green);
+    transition: all 0.3s ease;
+}
+
+.soundwave-container {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    height: 90px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    transition: border-color 0.3s ease;
+}
+
+.interactive-wave {
+    width: 200%;
+    height: 70px;
+}
+
+.wave-path {
+    animation: waveScroll var(--wave-speed) infinite linear;
+    transition: stroke 0.3s ease;
+}
+
+@keyframes waveScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.plug-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.slider-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.slider-control label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #c7d2fe;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    height: 6px;
+    border-radius: 10px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary-purple);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(129, 140, 248, 0.8);
+}
+
+/* ==========================================================================
+   BOTÕES 3D E MINIGAME COM SCROLL-LOCK
+   ========================================================================== */
+.btn-experimental {
+    position: relative;
+    padding: 0.9rem 1.3rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    transform-style: preserve-3d;
+}
+
+.btn-3d {
+    background: var(--primary-purple);
+    color: white;
+    box-shadow: 0 6px 0 var(--primary-purple-dark), 0 12px 20px rgba(99, 102, 241, 0.3);
+    transform: translateY(-4px);
+}
+
+.btn-3d:hover:not(:disabled) {
+    background: #a5b4fc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 var(--primary-purple-dark), 0 8px 15px rgba(99, 102, 241, 0.35);
+}
+
+.btn-3d:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 0px 0 var(--primary-purple-dark), 0 2px 5px rgba(99, 102, 241, 0.15);
+}
+
+.btn-3d.active-btn {
+    background: var(--accent-red) !important;
+    box-shadow: 0 6px 0 var(--accent-red-dark), 0 12px 20px rgba(239, 68, 68, 0.3) !important;
+}
+
+.btn-3d.active-btn:hover:not(:disabled) {
+    background: #fca5a5 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 var(--accent-red-dark), 0 8px 15px rgba(239, 68, 68, 0.35) !important;
+}
+
+.btn-experimental:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none !important;
+    transform: translateY(0) !important;
+}
+
+.worker-display {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--glass-border);
+    background: #000;
+}
+
+.worker-img-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.worker-img-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    transform: translateX(0);
+}
+
+.worker-img-container.focus-right img {
+    transform: translateX(-50%);
+}
+
+.sound-waves {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    border: 4px solid var(--accent-red);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: waveEffect 0.8s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes waveEffect {
+    0% { width: 30px; height: 30px; opacity: 1; }
+    100% { width: 220px; height: 220px; opacity: 0; }
+}
+
+.vibrate {
+    animation: shake 0.15s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px); }
+    20% { transform: translate(-2px, 0px); }
+    40% { transform: translate(1px, -1px); }
+    60% { transform: translate(-2px, 0px); }
+    80% { transform: translate(-1px, -1px); }
+    100% { transform: translate(1px, -1px); }
+}
+
+.decibel-meter {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--glass-border);
+    padding: 1rem;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.5rem 0;
+}
+
+.decibel-meter .value {
+    font-size: 2rem;
+    font-family: monospace;
+    font-weight: bold;
+    color: #475569;
+    transition: color 0.3s ease;
+}
+
+.btn-group {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.unlocked-state {
+    color: var(--accent-green) !important;
+    text-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+}
+
+/* ==========================================================================
+   FLIP CARDS 3D (FRENTE E VERSO COM FOTOS)
+   ========================================================================== */
+.flip-card {
+    perspective: 1500px;
+    min-height: 380px;
+    height: 100%;
+    width: 100%;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 28px;
+    overflow: visible;
+    padding: 0 !important;
+    display: block;
+}
+
+.flip-card-front {
+    transform: rotateY(0deg);
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+.flip-card-img,
+.flip-card-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 28px;
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-card::before { filter: none; }
+    .glass-card::after,
+    .brand-logo-3d,
+    .neon-tube-alt,
+    .neon-tube-fast { animation: none; }
+}
+
+/* ==========================================================================
+   BOTÕES DE LINK E PÁGINA DE REPORTAGENS DO YOUTUBE
+   ========================================================================== */
+.btn-link {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 1.2rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+}
+
+.news-page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+}
+
+.news-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.news-header .btn-link {
+    margin-top: 0;
+    margin-bottom: 2rem;
+}
+
+.news-title {
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    margin-bottom: 0.8rem;
+}
+
+.news-subtitle {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #cbd5e1;
+}
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2.2rem;
+}
+
+.video-card {
+    position: relative;
+    padding: 1.6rem;
+    justify-content: flex-start;
+    transition: transform 0.35s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+}
+
+.video-card-body {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #000;
+    margin-bottom: 1.1rem;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-source {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #facc15;
+    margin-bottom: 0.4rem;
+}
+
+.video-card h3 {
+    font-size: 1.12rem;
+    line-height: 1.4;
+    color: #f8fafc;
+    margin-bottom: 0.9rem;
+}
+
+.video-external-link {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #a5b4fc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.video-external-link:hover {
+    color: #facc15;
+    text-decoration: underline;
+}
+
+.video-thumb-fallback {
+    display: block;
+    position: relative;
+}
+
+.video-thumb-fallback img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.video-thumb-fallback:hover img {
+    transform: scale(1.04);
+    filter: brightness(0.8);
+}
+
+.video-thumb-fallback::after {
+    content: "▶";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 56px;
+    height: 40px;
+    background: rgba(239, 68, 68, 0.92);
+    color: #fff;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
