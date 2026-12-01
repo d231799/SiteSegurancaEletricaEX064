@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportagens e Casos Reais - Eletricuidar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Filtro SVG para o efeito de borda elétrica nos cards -->
+    <svg class="electric-svg-defs" aria-hidden="true">
+        <defs>
+            <filter id="electric-arc" color-interpolation-filters="sRGB" x="-15%" y="-15%" width="130%" height="130%">
+                <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="4" result="noise1" seed="1" />
+                <feOffset in="noise1" dx="0" dy="0" result="offsetNoise1">
+                    <animate attributeName="dy" values="450; 0" dur="5s" repeatCount="indefinite" />
+                </feOffset>
+
+                <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="4" result="noise2" seed="2" />
+                <feOffset in="noise2" dx="0" dy="0" result="offsetNoise2">
+                    <animate attributeName="dy" values="0; -450" dur="5s" repeatCount="indefinite" />
+                </feOffset>
+
+                <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="4" result="noise3" seed="3" />
+                <feOffset in="noise3" dx="0" dy="0" result="offsetNoise3">
+                    <animate attributeName="dx" values="450; 0" dur="5s" repeatCount="indefinite" />
+                </feOffset>
+
+                <feTurbulence type="turbulence" baseFrequency="0.022" numOctaves="4" result="noise4" seed="4" />
+                <feOffset in="noise4" dx="0" dy="0" result="offsetNoise4">
+                    <animate attributeName="dx" values="0; -450" dur="5s" repeatCount="indefinite" />
+                </feOffset>
+
+                <feComposite in="offsetNoise1" in2="offsetNoise2" result="part1" />
+                <feComposite in="offsetNoise3" in2="offsetNoise4" result="part2" />
+                <feBlend in="part1" in2="part2" mode="color-dodge" result="combinedNoise" />
+
+                <feDisplacementMap in="SourceGraphic" in2="combinedNoise" scale="12" xChannelSelector="R" yChannelSelector="B" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Mesmo fundo geométrico com ícones elétricos do index.html -->
+    <div class="bg-pattern" id="bg-pattern">
+        <!-- Raio -->
+        <svg class="bg-svg pos-1" viewBox="0 0 100 100">
+            <polygon points="58,8 22,55 48,55 38,92 78,43 52,43" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <!-- Torre de Transmissão -->
+        <svg class="bg-svg pos-2" viewBox="0 0 120 160">
+            <path d="M35,150 L52,20 L68,20 L85,150 M20,48 L100,48 M28,82 L92,82 M42,115 L78,115 M52,20 L68,48 M68,20 L52,48 M46,48 L74,82 M74,48 L46,82 M40,82 L80,115 M80,82 L40,115 M35,150 L80,115 M85,150 L40,115" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- Tomada 3 Pinos -->
+        <svg class="bg-svg pos-3" viewBox="0 0 100 100">
+            <rect x="20" y="15" width="60" height="70" rx="14" fill="none" stroke="currentColor" stroke-width="4"/>
+            <circle cx="38" cy="46" r="4.5" fill="currentColor"/>
+            <circle cx="62" cy="46" r="4.5" fill="currentColor"/>
+            <circle cx="50" cy="64" r="4.5" fill="currentColor"/>
+        </svg>
+        <!-- Triângulo Alta Tensão -->
+        <svg class="bg-svg pos-4" viewBox="0 0 100 100">
+            <polygon points="50,12 90,84 10,84" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="53,35 41,56 50,56 46,74 60,52 51,52" fill="currentColor"/>
+        </svg>
+        <!-- Torre de Transmissão -->
+        <svg class="bg-svg pos-5" viewBox="0 0 120 160">
+            <path d="M35,150 L52,20 L68,20 L85,150 M20,48 L100,48 M28,82 L92,82 M42,115 L78,115 M52,20 L68,48 M68,20 L52,48 M46,48 L74,82 M74,48 L46,82" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- Raio -->
+        <svg class="bg-svg pos-6" viewBox="0 0 100 100">
+            <polygon points="58,8 22,55 48,55 38,92 78,43 52,43" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <!-- Tomada 3 Pinos -->
+        <svg class="bg-svg pos-7" viewBox="0 0 100 100">
+            <rect x="20" y="15" width="60" height="70" rx="14" fill="none" stroke="currentColor" stroke-width="4"/>
+            <circle cx="38" cy="46" r="4.5" fill="currentColor"/>
+            <circle cx="62" cy="46" r="4.5" fill="currentColor"/>
+            <circle cx="50" cy="64" r="4.5" fill="currentColor"/>
+        </svg>
+        <!-- Torre de Transmissão -->
+        <svg class="bg-svg pos-8" viewBox="0 0 120 160">
+            <path d="M35,150 L52,20 L68,20 L85,150 M20,48 L100,48 M28,82 L92,82 M42,115 L78,115" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- Triângulo Alta Tensão -->
+        <svg class="bg-svg pos-9" viewBox="0 0 100 100">
+            <polygon points="50,12 90,84 10,84" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="53,35 41,56 50,56 46,74 60,52 51,52" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <main class="scroll-container news-page-container">
+        <header class="news-header">
+            <a href="index.html" class="btn-experimental btn-3d btn-link">← Voltar para a Apresentação</a>
+            <div>
+                <span class="card-badge" id="topic-badge">Reportagens e Casos Reais</span>
+            </div>
+            <h1 class="brand-logo-3d news-title" id="topic-title">Carregando tema...</h1>
+            <p class="news-subtitle" id="topic-subtitle"></p>
+        </header>
+
+        <section class="videos-grid" id="videos-grid"></section>
+    </main>
+
+    <script src="reportagens.js"></script>
+</body>
+</html>
